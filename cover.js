@@ -7,7 +7,6 @@
   const video = cover.querySelector("video");
   const title = cover.querySelector("h1");
   const cue = cover.querySelector(".explore");
-  const motion = cover.querySelector(".motion");
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
   const atTop = () => window.scrollY <= 1;
   const labelled = () => cover.dataset.stage === "title";
@@ -90,30 +89,24 @@
   }, {passive:true});
 
   // The black opening belongs to the first visit only, never to a loop boundary.
-  let paused = preference.matches, inView = cover.getBoundingClientRect().bottom > 0;
+  let inView = cover.getBoundingClientRect().bottom > 0;
   let generation = 0, unavailable = false;
   const open = () => cover.classList.add("ready");
   function sync() {
     const id = ++generation;
     if (unavailable) return;
-    motion.hidden = false;
-    motion.setAttribute("aria-label", paused ? "Play video" : "Pause video");
-    motion.querySelector("path").setAttribute("d", paused ? "M7 5l11 7-11 7z" : "M9 6v12m6-12v12");
-    motion.classList.toggle("paused", paused);
-    if (paused || !inView || document.hidden) {
+    if (preference.matches || !inView || document.hidden) {
       video.pause();
       open();
     } else {
       video.play().catch(() => {
         if (id !== generation || unavailable) return;
-        paused = true;
-        sync();
+        open();
       });
     }
   }
   function still() {
     unavailable = true;
-    motion.hidden = true;
     const img = new Image();
     img.alt = "";
     img.src = paper.cover.image;
@@ -128,21 +121,12 @@
       sync();
     } else still();
   });
-  video.autoplay = !paused && inView && !document.hidden;
+  video.autoplay = !preference.matches && inView && !document.hidden;
   video.muted = true;
   video.poster = paper.cover.image;
-  video.preload = paused || !inView ? "none" : "auto";
+  video.preload = preference.matches || !inView ? "none" : "auto";
   video.src = filmSource;
-  let hideMotion;
-  function controls() {
-    cover.classList.add("active");
-    clearTimeout(hideMotion);
-    hideMotion = setTimeout(() => cover.classList.remove("active"), 1500);
-  }
-  cover.addEventListener("pointermove", controls, {passive:true});
-  cover.addEventListener("pointerdown", controls, {passive:true});
-  motion.onclick = () => { paused = !paused; sync(); };
-  preference.addEventListener("change", () => { paused = preference.matches; sync(); });
+  preference.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
   new IntersectionObserver(([entry]) => {
     const visible = entry.intersectionRatio >= .04;
