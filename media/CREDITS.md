@@ -1,6 +1,6 @@
 # Cover film
 
-A 45-second sequence of fifteen original 3D scenes. All geometry, materials, lighting and camera motion were created for the film. No source photographs are embedded. The visuals are artistic, and do not present benchmark results.
+A 45-second sequence of fifteen original 3D scenes. The geometry, lighting and camera paths are generated in Three.js. The materials combine procedural shading with three CC0 surface maps. The visuals are artistic, and do not present benchmark results.
 
 ## Photographic references
 
@@ -10,3 +10,11 @@ A 45-second sequence of fifteen original 3D scenes. All geometry, materials, lig
 - Observatory · [ESO/Iztok Bončina, Starry La Silla Observatory](https://commons.wikimedia.org/wiki/File:Starry_La_Silla_Observatory.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 The cover interaction takes inspiration from [Agentic World Action Models](https://agentic-wam.github.io/).
+
+## Surface textures
+These CC0 Poly Haven diffuse maps are sampled as linear data for procedural variation and relief in the Three.js shaders. All geometry and camera work are generated in code.
+
+- [Plastered Wall](https://polyhaven.com/a/plastered_wall)
+- [Wood Floor Deck](https://polyhaven.com/a/wood_floor_deck)
+- [Rock Face 03](https://polyhaven.com/a/rock_face_03)
+- [Poly Haven asset license](https://polyhaven.com/license)
