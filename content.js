@@ -5,8 +5,12 @@ const paper = {
   subtitle: "Paper subtitle",
   // 长标题可另填首屏短标题，正文仍显示完整标题。
   shortTitle: "",
-  // 填写视频或图片路径可替代默认首屏动画。
-  cover: { video: "", image: "" },
+  // 首屏背景影片，窄屏或省流量模式使用轻量版。正文视频单独配置。
+  cover: {
+    video: "media/film-1080.mp4",
+    mobile: "media/film-720.mp4",
+    image: "media/dawn.webp",
+  },
   authors: [
     { name: "First Author", affiliation: "1*", url: "" },
     { name: "Second Author", affiliation: "1,2*", url: "" },
@@ -25,9 +29,10 @@ const paper = {
       id: "abstract", title: "Abstract",
       blocks: [
         { text: "Summarize the research question, the approach, and the main finding here." },
-        { video: "", poster: "", caption: "Project video" },
       ],
     },
+    // 正文介绍视频就绪后可单独添加。
+    // { id: "overview", title: "Full video", blocks: [{video: "media/overview.mp4"}] },
     {
       id: "contributions", title: "Contributions",
       blocks: [
@@ -53,7 +58,7 @@ const paper = {
       ],
     },
     {
-      id: "examples", title: "Examples",
+      id: "examples", title: "Demonstrations",
       blocks: [
         { gallery: [
           { image: "", alt: "Example 1", caption: "Figure 2. First example." },

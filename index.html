@@ -3,26 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1326">
+  <meta name="theme-color" content="#050505">
   <meta name="robots" content="noindex">
   <title>Paper Title</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="content.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="content.js?v=2"></script>
   <script defer src="page.js"></script>
-  <script defer src="cover.js"></script>
+  <script defer src="cover.js?v=2"></script>
 </head>
 <body>
   <a href="#paper" class="skip">Skip to paper</a>
-  <header id="top" class="cover">
-    <canvas aria-hidden="true"></canvas>
+  <header id="top" class="cover" data-stage="film">
+    <video autoplay muted playsinline loop preload="none" aria-hidden="true"></video>
+    <div class="veil" aria-hidden="true"></div>
     <div class="headline">
       <h1>Paper Title</h1>
       <p></p>
     </div>
-    <a href="#paper" class="explore">Scroll to explore
-      <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1v25m-9-9 9 9 9-9"/></svg>
-    </a>
-    <button class="motion" aria-label="Pause animation" hidden>
+    <a href="#paper" class="explore">Scroll to explore</a>
+    <button class="motion" type="button" aria-label="Pause video" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg>
     </button>
   </header>
