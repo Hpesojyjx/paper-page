@@ -7,8 +7,8 @@ const paper = {
   shortTitle: "",
   // 首屏背景影片，窄屏或省流量模式使用轻量版。正文视频单独配置。
   cover: {
-    video: "media/film-1080.mp4?v=film11",
-    mobile: "media/film-720.mp4?v=film11",
+    video: "media/film-1080.mp4?v=film12",
+    mobile: "media/film-720.mp4?v=film12",
     image: "media/dawn.webp?v=film10",
   },
   authors: [
